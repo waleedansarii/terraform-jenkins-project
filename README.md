@@ -32,11 +32,11 @@ This project demonstrates a complete **provision → approve → configure** wor
 
 ```mermaid
 flowchart TD
-    A[👨‍💻 Developer pushes code] --> B[Jenkins Pipeline]
+    A[Developer pushes code] --> B[Jenkins Pipeline]
     B --> C[Checkout → Init → Fmt → Validate → Plan]
-    C --> D{🧑‍⚖️ Manual Approval}
+    C --> D{Manual Approval}
     D -- Approved --> E[terraform apply]
-    D -- Aborted --> X[❌ Pipeline stops]
+    D -- Aborted --> X[Pipeline stops]
     E --> F[AWS ap-south-2]
     F --> G[VPC: 3 AZs, public/private subnets, NAT GW]
     F --> H[EC2: Ubuntu 22.04 t3.micro]
@@ -44,7 +44,7 @@ flowchart TD
     E --> J[terraform output → ec2_public_ip]
     J --> K[Dynamic Ansible inventory]
     K --> L[ansible-playbook configure-ec2.yml]
-    L --> M[🐳 Docker + 🌐 Nginx installed & running]
+    L --> M[Docker + Nginx installed & running]
 ```
 
 ---
@@ -94,7 +94,7 @@ terraform-jenkins-project/
 | 3 | **Terraform Format Check** | `terraform fmt -check -recursive` — fails on unformatted code |
 | 4 | **Terraform Validate** | Syntax and internal consistency validation |
 | 5 | **Terraform Plan** | Generates execution plan saved to `tfplan` |
-| 6 | **🧑‍⚖️ Manual Approval** | Pipeline pauses — review the plan in logs, then approve/abort |
+| 6 | **Manual Approval** | Pipeline pauses — review the plan in logs, then approve/abort |
 | 7 | **Terraform Apply** | Applies the exact reviewed plan (`-auto-approve tfplan`) |
 | 8 | **Ansible Configuration** | Extracts EC2 IP → builds `temp_inventory.ini` → installs Docker & Nginx |
 
